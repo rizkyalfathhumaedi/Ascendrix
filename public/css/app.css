@@ -1,0 +1,279 @@
+@import './navbar.css';
+@import './hero.css';
+@import './about.css';
+@import './services.css';
+@import './portfolio.css';
+@import './contact.css';
+@import './footer.css';
+
+/* Default = dark mode */
+:root {
+    --bg: #050505;
+    --card: #0f0f0f;
+    --white: #ffffff;
+    --muted: #8f8f8f;
+    --blue: #2cb8f5;
+    --purple: #6535c8;
+    --magenta: #d42fa0;
+    --orange: #f97316;
+}
+
+/* Light mode */
+[data-theme="light"] {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --white: #0a0a0f;
+    --muted: #6b7280;
+    --blue: #0284c7;
+    --purple: #7c3aed;
+    --magenta: #db2777;
+    --orange: #ea580c;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    transition: background 0.3s ease, color 0.3s ease;
+    font-family:'Inter',sans-serif;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:white;
+    overflow-x:hidden;
+} */
+
+a{
+    text-decoration:none;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+}
+
+.section{
+    padding:120px 0;
+}
+
+.section-header{
+    margin-bottom:60px;
+}
+
+.section-label{
+    color:var(--blue);
+    text-transform:uppercase;
+    font-size:.85rem;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.section-title{
+    font-size:clamp(2rem,5vw,4rem);
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.section-desc{
+    max-width:650px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.btn-primary{
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple)
+    );
+
+    color:white;
+
+    padding:15px 32px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+}
+
+.btn-secondary{
+    border:1px solid rgba(255,255,255,.12);
+
+    color:white;
+
+    padding:15px 32px;
+
+    border-radius:50px;
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+}
+
+@media(max-width:992px){
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .services-grid{
+        grid-template-columns:1fr;
+    }
+
+    .large,
+    .wide{
+        grid-column:auto;
+    }
+
+    .about-stats{
+        flex-wrap:wrap;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero-title{
+        font-size:4rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .floating-card{
+        display:none;
+    }
+
+}
+
+@media(max-width:1200px){
+
+    .portfolio-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-box{
+        padding:60px 25px;
+    }
+
+    .navbar{
+        width:95%;
+    }
+
+    .nav-menu{
+        display:none;
+    }
+
+}
+
+/* Tambahkan ke media query 768px yang sudah ada */
+@media (max-width: 768px) {
+    .section {
+        padding: 80px 0;
+    }
+
+    /* ... (yang sudah ada tetap dipertahankan) */
+}
+
+/* Tambah breakpoint baru untuk HP kecil */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+}
+
+/* Light mode overrides */
+[data-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .navbar.scrolled {
+    background: rgba(245, 245, 247, 0.92);
+}
+
+[data-theme="light"] .nav-link {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .nav-link:hover,
+[data-theme="light"] .nav-link.active {
+    color: rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] .nav-btn {
+    background: #0a0a14;
+    color: #ffffff;
+}
+
+[data-theme="light"] .scard {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .scard:hover {
+    background: rgba(44, 184, 245, 0.05);
+}
+
+[data-theme="light"] .srv-accordion {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .srv-row {
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .pf-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .footer {
+    border-color: rgba(0, 0, 0, 0.08);
+}

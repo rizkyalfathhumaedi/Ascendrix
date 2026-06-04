@@ -1,0 +1,239 @@
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.hero-grid{
+    position:absolute;
+    inset:0;
+
+    background-image:
+    linear-gradient(
+        to right,
+        rgba(255,255,255,.04) 1px,
+        transparent 1px
+    );
+
+    background-size:25% 100%;
+}
+
+.hero-glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(150px);
+}
+
+.hero-glow-1{
+    width:500px;
+    height:500px;
+
+    background:rgba(44,184,245,.15);
+
+    top:-150px;
+    left:-150px;
+}
+
+.hero-glow-2{
+    width:500px;
+    height:500px;
+
+    background:rgba(212,47,160,.12);
+
+    right:-150px;
+    bottom:-150px;
+}
+
+.hero-content{
+    max-width:900px;
+
+    text-align:center;
+
+    margin:auto;
+
+    position:relative;
+    z-index:2;
+}
+
+.hero-badge{
+    display:inline-block;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    padding:12px 20px;
+
+    border-radius:50px;
+
+    margin-bottom:30px;
+
+    font-size:.8rem;
+}
+
+.hero-title {
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 900;
+    line-height: .9;
+}
+
+.hero-title .word-rising {
+    background: linear-gradient(180deg, #ffffff 0%, rgba(180, 180, 255, .7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+}
+
+.hero-title .word-beyond {
+    background: linear-gradient(135deg, #2cb8f5 0%, #a855f7 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+}
+
+.hero-title .word-limits {
+    background: linear-gradient(180deg, #ec4899 0%, rgba(168, 85, 247, .7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+}
+
+.hero-description{
+    max-width:700px;
+
+    margin:30px auto;
+
+    color:var(--muted);
+
+    line-height:1.9;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.floating-card{
+    position:absolute;
+
+    width:230px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:#111;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+
+.card-1{
+    top:180px;
+    left:80px;
+    transform:rotate(-8deg);
+}
+
+.card-2{
+    top:160px;
+    right:80px;
+    transform:rotate(8deg);
+}
+
+.card-3{
+    bottom:120px;
+    left:150px;
+    transform:rotate(6deg);
+}
+
+.card-4{
+    bottom:120px;
+    right:150px;
+    transform:rotate(-6deg);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        min-height: 100vh;
+        padding-bottom: 40px;
+    }
+
+    .hero-content {
+        padding-top: 120px;
+        margin: 0 auto;
+    }
+
+    /* Reset semua floating card jadi static */
+    .floating-card {
+        position: static !important;
+        transform: none !important;
+        width: 200px;
+        flex-shrink: 0;
+        border-radius: 16px;
+    }
+
+    /* Strip scrollable horizontal */
+    .hero-cards-strip {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 24px 20px 10px;
+        width: 100%;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .hero-cards-strip::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hero-cards-strip .floating-card {
+        scroll-snap-align: start;
+    }
+}
+
+/* Desktop: sembunyikan wrapper strip, kartu tetap absolute */
+.hero-cards-strip {
+    display: none;
+}
+
+/* ===== LIGHT MODE — HERO ===== */
+[data-theme="light"] .hero-title .word-rising {
+    background: linear-gradient(180deg, #1a1a2e 0%, #4a4a8a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="light"] .hero-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, .06) 1px,
+        transparent 1px
+    );
+}
+
+[data-theme="light"] .floating-card {
+    background: #000000;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .15);
+}
+
+[data-theme="light"] .btn-secondary {
+    border-color: rgba(0, 0, 0, .2);
+    color: #0a0a14;
+}
+
+[data-theme="light"] .btn-secondary:hover {
+    border-color: rgba(0, 0, 0, .4);
+}

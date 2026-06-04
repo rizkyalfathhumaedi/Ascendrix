@@ -1,0 +1,332 @@
+/* ============================================
+   NAVBAR — Ascendrix
+   ============================================ */
+
+.navbar {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 88%;
+    z-index: 1000;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(10, 10, 20, 0.88);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Container ---- */
+.nav-container {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    gap: 16px;
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* Icon wrapper — glow box */
+.logo-img {
+    height: 40px;       /* sesuaikan tinggi sesukamu */
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: screen;   /* biar background gelap logo transparan tetap blend */
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+    transition: filter 0.3s ease;
+}
+
+.logo:hover .logo-img {
+    filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.65));
+}
+
+/* Teks logo */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.logo-wordmark {
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #7eb3f5 0%, #c084fc 50%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.2px;
+    line-height: 1;
+}
+
+.logo-tagline {
+    font-size: 9px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* ============================================
+   NAV MENU
+   ============================================ */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: color 0.25s ease, background 0.25s ease;
+    overflow: hidden;
+}
+
+/* Pill background hover */
+.nav-link:hover {
+    color: rgba(255, 255, 255, 0.95);
+    /* background: rgba(255, 255, 255, 0.07); */
+}
+
+/* Underline gradient — muncul dari tengah */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: calc(100% - 28px);
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #60a5fa, #a855f7, #ec4899);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Active state */
+.nav-link.active {
+    color: rgba(255, 255, 255, 1);
+    /* background: rgba(255, 255, 255, 0.07); */
+}
+
+/* ============================================
+   CTA BUTTON
+   ============================================ */
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    color: #0a0a14;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1px;
+    text-decoration: none;
+    flex-shrink: 0;
+    box-shadow: 0 2px 12px rgba(255, 255, 255, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.22);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+}
+
+.nav-btn-arrow {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.nav-btn:hover .nav-btn-arrow {
+    transform: translateX(3px);
+}
+
+/* ============================================
+   HAMBURGER BUTTON
+   ============================================ */
+.nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.nav-hamburger:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animasi X saat terbuka */
+.nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.active span:nth-child(2) { opacity: 0; }
+.nav-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Tampilkan icon yang sesuai */
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+[data-theme="light"] .icon-sun { display: block; }
+[data-theme="light"] .icon-moon { display: none; }
+
+/* Light mode: sesuaikan warna tombol */
+[data-theme="light"] .theme-toggle {
+    border-color: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] .theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #0a0a0f;
+}
+
+/* ============================================
+   RESPONSIVE NAVBAR
+   ============================================ */
+@media (max-width: 768px) {
+    .nav-hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 20, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 12px;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+}
+
+/* ===== LIGHT MODE — NAVBAR ===== */
+[data-theme="light"] .logo-tagline {
+    color: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .navbar.scrolled {
+    background: rgba(230, 230, 230, 0.95);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .nav-link {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] .nav-link:hover,
+[data-theme="light"] .nav-link.active {
+    color: rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] .nav-hamburger span {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] .logo-img {
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.3));
+}
+
+[data-theme="light"] .logo:hover .logo-img {
+    filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.5));
+}
